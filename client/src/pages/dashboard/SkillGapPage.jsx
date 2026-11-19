@@ -8,6 +8,7 @@ import Spinner from "../../components/ui/Spinner";
 import EmptyState from "../../components/ui/EmptyState";
 import ProgressBar from "../../components/ui/ProgressBar";
 import ScoreRing from "../../components/ui/ScoreRing";
+import GapBars from "../../components/charts/GapBars";
 import { Link } from "react-router-dom";
 
 export default function SkillGapPage() {
@@ -72,6 +73,12 @@ export default function SkillGapPage() {
                 <p className="text-xs text-muted">Major gaps</p>
               </div>
             </div>
+          </Card>
+
+          <Card>
+            <h2 className="mb-1 font-semibold text-ink">Your score vs what the role needs</h2>
+            <p className="mb-4 text-sm text-muted">Blue is you. Grey is the score your target role asks for.</p>
+            <GapBars rows={rows} />
           </Card>
 
           <p className="text-xs text-muted">The dark tick on each bar marks the score your target role asks for.</p>

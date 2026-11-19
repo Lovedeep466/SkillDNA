@@ -9,6 +9,7 @@ const navItems = [
   { to: "/dashboard/leetcode", label: "LeetCode", icon: "💻" },
   { to: "/dashboard/projects", label: "Projects", icon: "📁" },
   { to: "/dashboard/skills", label: "Skill DNA", icon: "🧬" },
+  { to: "/dashboard/history", label: "Growth", icon: "📈" },
   { to: "/dashboard/skill-gap", label: "Skill gap", icon: "🎯" },
   { to: "/dashboard/roadmap", label: "Roadmap", icon: "🗺️" },
 ];

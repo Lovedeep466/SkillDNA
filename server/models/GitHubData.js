@@ -20,6 +20,7 @@ const githubDataSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Language name -> number of your own repositories using it
     languages: {
       type: Map,
       of: Number,
@@ -33,8 +34,22 @@ const githubDataSchema = new mongoose.Schema(
         stars: Number,
         url: String,
         updatedAt: Date,
+        isFork: Boolean,
       },
     ],
+    // Technologies found in your own repositories (languages and package.json dependencies)
+    detectedSkills: [
+      {
+        name: String,
+        repos: [String],
+        fromDependencies: Boolean,
+      },
+    ],
+    gitStats: {
+      ownRepos: { type: Number, default: 0 },
+      activeRepos: { type: Number, default: 0 },
+      lastPushedAt: Date,
+    },
     lastSynced: {
       type: Date,
       default: Date.now,

@@ -12,6 +12,7 @@ import Spinner from "../../components/ui/Spinner";
 import EmptyState from "../../components/ui/EmptyState";
 import ProgressBar from "../../components/ui/ProgressBar";
 import ScoreRing from "../../components/ui/ScoreRing";
+import SkillRadar from "../../components/charts/SkillRadar";
 
 export default function SkillsPage() {
   const { data, setData, loading, error } = useFetch("/skills/data", { ignore404: true });
@@ -62,7 +63,7 @@ export default function SkillsPage() {
             <div>
               <h2 className="text-lg font-semibold text-ink">Overall score</h2>
               <p className="mt-1 max-w-md text-sm text-muted">
-                The average across {skills.length} skills found in your activity.
+                The average of your top {Math.min(skills.length, 10)} skills.
               </p>
               <p className="mt-3 text-sm text-ink">
                 Strongest skill: <span className="font-semibold">{skills[0].name}</span> ({skills[0].score}/100)
@@ -70,6 +71,16 @@ export default function SkillsPage() {
               <p className="mt-1 text-xs text-subtle">Last calculated {formatDate(data.lastCalculated)}</p>
             </div>
           </Card>
+
+          {skills.length >= 3 && (
+            <Card>
+              <h2 className="font-semibold text-ink">Skill shape</h2>
+              <p className="mt-1 text-sm text-muted">
+                Your {Math.min(skills.length, 8)} strongest skills at a glance.
+              </p>
+              <SkillRadar skills={skills} />
+            </Card>
+          )}
 
           <div className="grid gap-4 md:grid-cols-2">
             {skills.map((skill) => (

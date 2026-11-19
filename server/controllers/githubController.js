@@ -1,6 +1,6 @@
-const axios = require("axios");
 const User = require("../models/User");
 const GitHubData = require("../models/GitHubData");
+const { scanGitHub } = require("../utils/githubScan");
 
 // FETCH & ANALYZE GITHUB DATA
 const analyzeGitHub = async (req, res) => {
@@ -11,62 +11,32 @@ const analyzeGitHub = async (req, res) => {
       return res.status(400).json({ message: "GitHub username not set in profile" });
     }
 
-    const username = user.githubUsername;
+    const username = user.githubUsername.trim();
+    const scan = await scanGitHub(username);
 
-    // Call GitHub public API
-    const response = await axios.get(
-      `https://api.github.com/users/${username}/repos?per_page=100`
-    );
-
-    const repos = response.data;
-
-    if (!Array.isArray(repos) || repos.length === 0) {
+    if (scan.totalRepos === 0) {
       return res.status(404).json({ message: "No public repositories found for this username" });
     }
 
-    // Process data
-    let totalStars = 0;
-    const languagesCount = {};
-    const repositories = [];
-
-    repos.forEach((repo) => {
-      totalStars += repo.stargazers_count || 0;
-
-      if (repo.language) {
-        languagesCount[repo.language] = (languagesCount[repo.language] || 0) + 1;
-      }
-
-      repositories.push({
-        name: repo.name,
-        description: repo.description || "",
-        language: repo.language || "Unknown",
-        stars: repo.stargazers_count || 0,
-        url: repo.html_url,
-        updatedAt: repo.updated_at,
-      });
-    });
-
-    // Save or update in database
     const githubData = await GitHubData.findOneAndUpdate(
       { user: user._id },
-      {
-        user: user._id,
-        username,
-        totalRepos: repos.length,
-        totalStars,
-        languages: languagesCount,
-        repositories,
-        lastSynced: Date.now(),
-      },
+      { user: user._id, username, ...scan, lastSynced: Date.now() },
       { upsert: true, new: true }
     );
 
     res.status(200).json(githubData);
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
 
-    if (error.response && error.response.status === 404) {
+    const status = error.response?.status;
+    if (status === 404) {
       return res.status(404).json({ message: "GitHub username not found" });
+    }
+    if (status === 403 || status === 429) {
+      return res.status(429).json({
+        message:
+          "GitHub's request limit was reached. Wait a while and try again, or add a GITHUB_TOKEN to the server .env file.",
+      });
     }
 
     res.status(500).json({ message: "Failed to fetch GitHub data" });

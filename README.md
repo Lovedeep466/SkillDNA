@@ -173,6 +173,7 @@ The app should now be running at `http://localhost:5173` with the backend at `ht
 
 ---
 
+## LIVE LINK: https://skill-dna-fawn.vercel.app/login
 ## 👤 Author
 
 **Lovedeep**

@@ -10,9 +10,9 @@ const clamp = (n) => Math.max(0, Math.min(100, n));
 // "marker" draws a tick at the score a target role requires.
 export default function ProgressBar({ value = 0, tone = "primary", marker, className = "" }) {
   return (
-    <div className={`relative h-2 w-full rounded-full bg-page ${className}`}>
+    <div className={`relative h-2 w-full rounded-sm bg-page ${className}`}>
       <div
-        className={`h-2 rounded-full transition-all ${fills[tone]}`}
+        className={`h-2 rounded-sm transition-all ${fills[tone]}`}
         style={{ width: `${clamp(value)}%` }}
       />
       {marker !== undefined && (

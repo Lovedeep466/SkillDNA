@@ -7,7 +7,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { CHART_COLORS } from "../../utils/chartColors";
+import { CHART_COLORS, CHART_GRID, CHART_TICK, CHART_TOOLTIP } from "../../utils/chartColors";
 
 const MAX_SKILLS = 8;
 const shorten = (name) => (name.length > 16 ? `${name.slice(0, 15)}…` : name);
@@ -24,13 +24,13 @@ export default function SkillRadar({ skills }) {
     <div className="h-96">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} outerRadius="78%">
-          <PolarGrid stroke="#e5e7eb" />
-          <PolarAngleAxis dataKey="label" tick={{ fontSize: 12, fill: "#6b7280" }} />
+          <PolarGrid stroke={CHART_GRID} />
+          <PolarAngleAxis dataKey="label" tick={{ fontSize: 12, fill: CHART_TICK }} />
           <PolarRadiusAxis domain={[0, 100]} angle={90} tick={false} axisLine={false} />
           <Tooltip
             formatter={(value) => [`${value} / 100`, "Score"]}
             labelFormatter={(label, payload) => payload?.[0]?.payload?.name ?? label}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", fontSize: 12 }}
+            contentStyle={CHART_TOOLTIP}
           />
           <Radar
             dataKey="score"

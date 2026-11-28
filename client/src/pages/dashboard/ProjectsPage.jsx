@@ -176,7 +176,7 @@ export default function ProjectsPage() {
               <Card
                 key={project._id}
                 padding="p-5"
-                className={editingId === project._id ? "ring-2 ring-primary-200" : ""}
+                className={editingId === project._id ? "ring-2 ring-primary-500" : ""}
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-semibold text-ink">{project.name}</h3>
@@ -206,7 +206,7 @@ export default function ProjectsPage() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-primary-600 hover:underline"
+                        className="text-brand hover:underline"
                       >
                         GitHub
                       </a>
@@ -216,7 +216,7 @@ export default function ProjectsPage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-primary-600 hover:underline"
+                        className="text-brand hover:underline"
                       >
                         Live site
                       </a>

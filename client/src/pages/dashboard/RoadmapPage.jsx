@@ -60,7 +60,7 @@ export default function RoadmapPage() {
               <Card padding="p-5">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-bold text-primary-700">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-bold text-brand">
                       {index + 1}
                     </span>
                     <h2 className="font-semibold text-ink">{step.skill}</h2>

@@ -38,7 +38,7 @@ export default function AuthArt() {
   return (
     <div className="relative h-full overflow-hidden bg-primary-600 text-white">
       <div
-        className="absolute -left-1/4 -top-1/4 h-full w-full rounded-full"
+        className="absolute -left-1/4 -top-1/4 h-full w-full rounded"
         style={{ background: "radial-gradient(closest-side, var(--color-primary-500), transparent)" }}
       />
 
@@ -65,13 +65,13 @@ export default function AuthArt() {
               cx={rung.xA}
               cy={rung.y}
               r={rung.aInFront ? 7 : 4.5}
-              className={rung.aInFront ? "fill-white" : "fill-primary-200"}
+              className={rung.aInFront ? "fill-white" : "fill-white/50"}
             />
             <circle
               cx={rung.xB}
               cy={rung.y}
               r={rung.aInFront ? 4.5 : 7}
-              className={rung.aInFront ? "fill-primary-200" : "fill-white"}
+              className={rung.aInFront ? "fill-white/50" : "fill-white"}
             />
           </g>
         ))}
@@ -88,7 +88,7 @@ export default function AuthArt() {
 
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-700/90 to-transparent px-8 pb-8 pt-20">
         <h2 className="text-2xl font-bold leading-snug">Skills backed by evidence, not claims.</h2>
-        <p className="mt-2 text-sm text-primary-100">
+        <p className="mt-2 text-sm text-white/80">
           GitHub, LeetCode and your projects, scored with the proof behind every number.
         </p>
       </div>

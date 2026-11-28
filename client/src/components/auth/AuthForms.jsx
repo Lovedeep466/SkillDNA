@@ -2,18 +2,39 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { PASSWORD_MAX_LENGTH, unmetRules } from "../../utils/passwordPolicy";
 import Alert from "../ui/Alert";
+import PasswordRules from "./PasswordRules";
 
-// Underline-style field used on the login and sign up card.
-function Field({ label, ...props }) {
+// Boxed input used on the login and sign up card.
+function Field({ label, inputClassName = "", ...props }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium text-muted">{label}</span>
       <input
         {...props}
-        className="mt-1 block w-full border-0 border-b border-line bg-transparent px-0 py-2 text-sm text-ink transition placeholder:text-subtle focus:border-primary-600 focus:outline-none focus:ring-0"
+        className={`block w-full rounded-xl border border-field bg-surface px-3 py-2.5 text-sm text-ink transition placeholder:text-subtle focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200 ${inputClassName}`}
       />
     </label>
+  );
+}
+
+// A password field with a Show / Hide button, so people can check what they typed.
+function PasswordField({ label, ...props }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="relative">
+      <Field label={label} type={shown ? "text" : "password"} inputClassName="pr-14" {...props} />
+      <button
+        type="button"
+        onClick={() => setShown(!shown)}
+        aria-pressed={shown}
+        aria-label={shown ? "Hide password" : "Show password"}
+        className="absolute bottom-2.5 right-3 text-xs font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-primary-600"
+      >
+        {shown ? "Hide" : "Show"}
+      </button>
+    </div>
   );
 }
 
@@ -22,7 +43,7 @@ function SubmitButton({ loading, loadingText, children }) {
     <button
       type="submit"
       disabled={loading}
-      className="mx-auto mt-2 inline-flex min-w-44 items-center justify-center rounded-full bg-primary-600 px-10 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60"
+      className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-primary-600 to-primary-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/30 transition hover:from-primary-700 hover:to-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading ? loadingText : children}
     </button>
@@ -62,7 +83,7 @@ export function LoginForm({ active }) {
   return (
     <form onSubmit={handleSubmit} className={formClass(active)} aria-hidden={!active}>
       <div>
-        <h1 className="text-3xl font-bold text-ink">Log in</h1>
+        <h1 className="text-2xl font-semibold text-ink">Log in</h1>
         <p className="mt-1 text-sm text-muted">Welcome back. See your skill dashboard.</p>
       </div>
 
@@ -78,9 +99,8 @@ export function LoginForm({ active }) {
         onChange={handleChange}
         required
       />
-      <Field
+      <PasswordField
         label="Password"
-        type="password"
         name="password"
         autoComplete="current-password"
         placeholder="Your password"
@@ -95,7 +115,7 @@ export function LoginForm({ active }) {
 
       <p className="text-center text-sm text-muted">
         New to SkillDNA?{" "}
-        <Link to="/register" className="font-semibold text-primary-600 hover:text-primary-700">
+        <Link to="/register" className="font-semibold text-brand hover:underline">
           Sign up
         </Link>
       </p>
@@ -115,9 +135,15 @@ export function RegisterForm({ active }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    if (unmetRules(form.password).length > 0) {
+      setError("Your password doesn't meet all the requirements below yet.");
+      return;
+    }
+
     setLoading(true);
     try {
-      const res = await api.post("/auth/register", form);
+      const res = await api.post("/auth/register", { ...form, name: form.name.trim() });
       login(res.data);
       navigate("/dashboard");
     } catch (err) {
@@ -130,7 +156,7 @@ export function RegisterForm({ active }) {
   return (
     <form onSubmit={handleSubmit} className={formClass(active)} aria-hidden={!active}>
       <div>
-        <h1 className="text-3xl font-bold text-ink">Sign up</h1>
+        <h1 className="text-2xl font-semibold text-ink">Sign up</h1>
         <p className="mt-1 text-sm text-muted">Start tracking your real technical skills.</p>
       </div>
 
@@ -156,16 +182,20 @@ export function RegisterForm({ active }) {
         onChange={handleChange}
         required
       />
-      <Field
-        label="Password"
-        type="password"
-        name="password"
-        autoComplete="new-password"
-        placeholder="Choose a password"
-        value={form.password}
-        onChange={handleChange}
-        required
-      />
+      <div className="flex flex-col gap-3">
+        <PasswordField
+          label="Password"
+          name="password"
+          autoComplete="new-password"
+          placeholder="Choose a password"
+          maxLength={PASSWORD_MAX_LENGTH}
+          aria-describedby="password-rules"
+          value={form.password}
+          onChange={handleChange}
+          required
+        />
+        <PasswordRules id="password-rules" password={form.password} />
+      </div>
 
       <SubmitButton loading={loading} loadingText="Creating account...">
         Create account
@@ -173,7 +203,7 @@ export function RegisterForm({ active }) {
 
       <p className="text-center text-sm text-muted">
         Already have an account?{" "}
-        <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700">
+        <Link to="/login" className="font-semibold text-brand hover:underline">
           Log in
         </Link>
       </p>

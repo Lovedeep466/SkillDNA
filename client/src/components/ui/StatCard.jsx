@@ -2,7 +2,7 @@ import Card from "./Card";
 
 const tones = {
   ink: "text-ink",
-  primary: "text-primary-600",
+  primary: "text-brand",
   success: "text-success-600",
   warning: "text-warning-600",
   danger: "text-danger-600",

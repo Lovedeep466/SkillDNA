@@ -12,7 +12,14 @@ import {
 } from "recharts";
 import useFetch from "../../hooks/useFetch";
 import { formatDate } from "../../utils/format";
-import { CHART_COLORS, OVERALL_COLOR } from "../../utils/chartColors";
+import {
+  CHART_COLORS,
+  CHART_GRID,
+  CHART_MUTED,
+  CHART_TICK,
+  CHART_TOOLTIP,
+  OVERALL_COLOR,
+} from "../../utils/chartColors";
 import PageHeader from "../../components/ui/PageHeader";
 import Card from "../../components/ui/Card";
 import StatCard from "../../components/ui/StatCard";
@@ -130,7 +137,7 @@ export default function HistoryPage() {
                   >
                     <span
                       className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: on ? CHART_COLORS[index % CHART_COLORS.length] : "#d1d5db" }}
+                      style={{ backgroundColor: on ? CHART_COLORS[index % CHART_COLORS.length] : CHART_MUTED }}
                     />
                     {name}
                   </button>
@@ -141,17 +148,17 @@ export default function HistoryPage() {
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 16, bottom: 0, left: -12 }}>
-                  <CartesianGrid stroke="#e5e7eb" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: "#6b7280" }} tickLine={false} axisLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: "#6b7280" }} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", fontSize: 12 }} />
+                  <CartesianGrid stroke={CHART_GRID} strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: CHART_TICK }} tickLine={false} axisLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: CHART_TICK }} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={CHART_TOOLTIP} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   <Line
                     type="monotone"
                     dataKey="Overall"
                     stroke={OVERALL_COLOR}
                     strokeWidth={3}
-                    dot={{ r: 4 }}
+                    dot={{ r: 4, fill: "var(--color-surface)", strokeWidth: 2 }}
                     connectNulls
                   />
                   {skillNames.map((name, index) =>
@@ -164,7 +171,7 @@ export default function HistoryPage() {
                         dataKey={(row) => row[name]}
                         stroke={CHART_COLORS[index % CHART_COLORS.length]}
                         strokeWidth={2}
-                        dot={{ r: 3 }}
+                        dot={{ r: 3, fill: "var(--color-surface)", strokeWidth: 2 }}
                         connectNulls
                       />
                     ) : null

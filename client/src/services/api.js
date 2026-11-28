@@ -1,8 +1,10 @@
 import axios from "axios";
 
-const api = axios.create({
-  baseURL: "http://localhost:5000/api",
-});
+// Locally this talks to your own backend. When deployed, set VITE_API_URL
+// (for example https://your-api.onrender.com/api) in the hosting dashboard.
+const baseURL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+
+const api = axios.create({ baseURL });
 
 // Attach the login token to every request automatically,
 // so pages never need to pass headers themselves.

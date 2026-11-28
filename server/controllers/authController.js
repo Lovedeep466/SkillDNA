@@ -1,15 +1,30 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const { getPasswordProblems, joinList } = require("../utils/passwordPolicy");
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const signToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" });
 
 // REGISTER
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = req.body.password;
 
-    // Basic validation
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Please fill all fields" });
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
+
+    const problems = getPasswordProblems(password);
+    if (problems.length > 0) {
+      return res.status(400).json({ message: `Password must ${joinList(problems)}.` });
     }
 
     // Check if user already exists
@@ -29,16 +44,11 @@ const registerUser = async (req, res) => {
       password: hashedPassword,
     });
 
-    // Generate JWT token
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "30d",
-    });
-
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
-      token,
+      token: signToken(user._id),
     });
   } catch (error) {
     console.error(error);
@@ -49,9 +59,10 @@ const registerUser = async (req, res) => {
 // LOGIN
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = req.body.password;
 
-    if (!email || !password) {
+    if (!email || typeof password !== "string" || !password) {
       return res.status(400).json({ message: "Please fill all fields" });
     }
 
@@ -67,16 +78,11 @@ const loginUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid email or password" });
     }
 
-    // Generate token
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "30d",
-    });
-
     res.status(200).json({
       _id: user._id,
       name: user.name,
       email: user.email,
-      token,
+      token: signToken(user._id),
     });
   } catch (error) {
     console.error(error);

@@ -1,47 +1,113 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /*
   ==================================================================
-  SkillDNA theme: the one place to change how the whole app looks.
-  Change a value below and every page updates.
-
-  - Different brand colour?  Edit the --color-primary-* lines.
-  - Different font?          Edit --font-sans (and the @import above).
-  - Different page/card look? Edit page, surface, line.
-  Shapes and spacing of buttons, cards and inputs live in
-  src/components/ui/
+  SkillDNA theme (violet). This is the one place to change colours.
+  - Brand colour: the --color-primary-* lines.
+  - Glow behind the page: --color-glow.
+  - Sidebar: the --color-side-* lines.
+  - Font: --font-sans (and the @import above).
+  - Dark theme: the [data-theme="dark"] block.
+  Corner shapes live in src/components/ui/.
   ==================================================================
 */
+
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Brand */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
 
-  /* Surfaces and text */
-  --color-page: #f3f4f6;
+  /* Violet used for text and links */
+  --color-brand: #5b21b6;
+
+  --color-page: #f7f6fb;
   --color-surface: #ffffff;
-  --color-line: #e5e7eb;
-  --color-ink: #111827;
-  --color-muted: #6b7280;
-  --color-subtle: #9ca3af;
+  --color-line: #e4e0f0;
+  --color-field: #8c84a8;
+  --color-ink: #16112a;
+  --color-muted: #4b4566;
+  --color-subtle: #625b7c;
+  --color-glow: rgba(124, 58, 237, 0.10);
 
-  /* Status colours (good / needs work / problem) */
-  --color-success-50: #ecfdf5;
-  --color-success-100: #d1fae5;
-  --color-success-600: #059669;
-  --color-warning-50: #fffbeb;
-  --color-warning-100: #fef3c7;
-  --color-warning-600: #d97706;
-  --color-danger-50: #fef2f2;
-  --color-danger-100: #fee2e2;
-  --color-danger-600: #dc2626;
+  --color-side: #1a1433;
+  --color-side-ink: #f1eefe;
+  --color-side-muted: #b8b0d6;
+  --color-side-active: #2a2150;
+  --color-side-line: #332a5c;
+
+  --color-success-50: #dcfce7;
+  --color-success-100: #bbf7d0;
+  --color-success-600: #166534;
+  --color-warning-50: #fef3c7;
+  --color-warning-100: #fde68a;
+  --color-warning-600: #854d0e;
+  --color-danger-50: #fee2e2;
+  --color-danger-100: #fecaca;
+  --color-danger-600: #b91c1c;
+}
+
+:root {
+  --chart-1: #7c3aed;
+  --chart-2: #0e7490;
+  --chart-3: #db2777;
+  --chart-4: #16a34a;
+  --chart-5: #d97706;
+  --chart-6: #2563eb;
+  --chart-7: #0d9488;
+  --chart-8: #64748b;
+  --chart-overall: #16112a;
+  --chart-muted: #cfc8e6;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary-50: #1c1636;
+  --color-primary-100: #241d42;
+  --color-primary-200: #3b2d6e;
+  --color-brand: #c4b5fd;
+
+  --color-page: #07060d;
+  --color-surface: #120e20;
+  --color-line: #2a2440;
+  --color-field: #8377b8;
+  --color-ink: #f1eefe;
+  --color-muted: #b4aecb;
+  --color-subtle: #9d95bd;
+  --color-glow: rgba(124, 58, 237, 0.28);
+
+  --color-side: #0a0816;
+  --color-side-ink: #f1eefe;
+  --color-side-muted: #a79fc4;
+  --color-side-active: #1e1736;
+  --color-side-line: #241d40;
+
+  --color-success-50: #0d2418;
+  --color-success-100: #14331f;
+  --color-success-600: #4ade80;
+  --color-warning-50: #2b2108;
+  --color-warning-100: #3d2f0c;
+  --color-warning-600: #fbbf24;
+  --color-danger-50: #2d1218;
+  --color-danger-100: #4a1d26;
+  --color-danger-600: #f87171;
+
+  --chart-1: #a78bfa;
+  --chart-2: #34d399;
+  --chart-3: #f472b6;
+  --chart-4: #fbbf24;
+  --chart-5: #38bdf8;
+  --chart-6: #fb923c;
+  --chart-7: #2dd4bf;
+  --chart-8: #94a3b8;
+  --chart-overall: #f1eefe;
+  --chart-muted: #3a3158;
 }
 
 @layer base {
@@ -49,6 +115,10 @@
     color-scheme: light;
   }
   body {
-    @apply bg-page font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
+    background-color: var(--color-page);
+    background-image: radial-gradient(ellipse 70% 45% at 50% -8%, var(--color-glow), transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
 }

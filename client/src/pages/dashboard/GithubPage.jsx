@@ -107,7 +107,7 @@ export default function GithubPage() {
                       href={repo.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-primary-600 hover:underline"
+                      className="font-medium text-brand hover:underline"
                     >
                       {repo.name}
                     </a>

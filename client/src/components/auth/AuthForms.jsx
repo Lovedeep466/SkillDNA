@@ -13,7 +13,7 @@ function Field({ label, inputClassName = "", ...props }) {
       <span className="mb-1.5 block text-xs font-medium text-muted">{label}</span>
       <input
         {...props}
-        className={`block w-full rounded-md border border-field bg-surface px-3 py-2.5 text-sm text-ink transition placeholder:text-subtle focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200 ${inputClassName}`}
+        className={`block w-full rounded-xl border border-field bg-surface px-3 py-2.5 text-sm text-ink transition placeholder:text-subtle focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200 ${inputClassName}`}
       />
     </label>
   );
@@ -43,7 +43,7 @@ function SubmitButton({ loading, loadingText, children }) {
     <button
       type="submit"
       disabled={loading}
-      className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60"
+      className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-primary-600 to-primary-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/30 transition hover:from-primary-700 hover:to-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading ? loadingText : children}
     </button>
@@ -108,12 +108,6 @@ export function LoginForm({ active }) {
         onChange={handleChange}
         required
       />
-
-      <div className="-mt-2 text-right">
-        <Link to="/forgot-password" className="text-xs font-semibold text-brand hover:underline">
-          Forgot password?
-        </Link>
-      </div>
 
       <SubmitButton loading={loading} loadingText="Logging in...">
         Log in

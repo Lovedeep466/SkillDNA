@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import AuthPage from "./pages/AuthPage";
-import { ForgotPasswordPage } from "./pages/AccountPages";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import ProfilePage from "./pages/dashboard/ProfilePage";
@@ -18,7 +17,6 @@ function App() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/register" element={<AuthPage />} />
       <Route path="/login" element={<AuthPage />} />
-      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
       <Route
         path="/dashboard"
